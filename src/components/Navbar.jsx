@@ -58,7 +58,7 @@ const Navbar = ({ theme, toggleTheme, language, setLanguage }) => {
                   onClick={() => setMobileMenuOpen(false)}
                   style={{ fontSize: '0.9rem', padding: '0.5rem 1rem' }}
                 >
-                  {t[link.name.toLowerCase().replace(' ', '')] || link.name}
+                  {t[link.key] || link.key}
                 </Link>
               </li>
             ))}

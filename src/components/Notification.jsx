@@ -85,7 +85,7 @@ const Notification = () => {
       </button>
 
       {isOpen && (
-        <div className="notification-panel slide-in-right">
+        <div className="notification-panel">
           <div className="notification-header">
             <div>
               <h6 className="mb-0 fw-bold">Notifications</h6>

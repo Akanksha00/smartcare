@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { translations } from '../data/translations';
 import '../styles/global.css';
 import '../styles/animations.css';
 
@@ -15,6 +16,8 @@ const Login = ({ theme, toggleTheme, language, setLanguage }) => {
   });
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
+
+  const t = translations[language] || translations.en;
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -78,8 +81,8 @@ const Login = ({ theme, toggleTheme, language, setLanguage }) => {
                     </div>
                     <span className="fw-bold fs-3 gradient-text">SmartCare</span>
                   </div>
-                  <h4 className="fw-bold mb-2">Welcome Back</h4>
-                  <p className="text-muted">Sign in to continue to your account</p>
+                  <h4 className="fw-bold mb-2">{t.welcomeBack}</h4>
+                  <p className="text-muted">{t.signInToContinue}</p>
                 </div>
 
                 <div className="d-flex gap-2 mb-4">
@@ -87,25 +90,25 @@ const Login = ({ theme, toggleTheme, language, setLanguage }) => {
                     className={`btn flex-1 rounded-pill ${userType === 'patient' ? 'btn-primary' : 'btn-outline-primary'}`}
                     onClick={() => setUserType('patient')}
                   >
-                    <i className="bi bi-person me-2"></i>Patient
+                    <i className="bi bi-person me-2"></i>{t.patient}
                   </button>
                   <button
                     className={`btn flex-1 rounded-pill ${userType === 'doctor' ? 'btn-primary' : 'btn-outline-primary'}`}
                     onClick={() => setUserType('doctor')}
                   >
-                    <i className="bi bi-heart-pulse me-2"></i>Doctor
+                    <i className="bi bi-heart-pulse me-2"></i>{t.doctor}
                   </button>
                   <button
                     className={`btn flex-1 rounded-pill ${userType === 'admin' ? 'btn-primary' : 'btn-outline-primary'}`}
                     onClick={() => setUserType('admin')}
                   >
-                    <i className="bi bi-shield-lock me-2"></i>Admin
+                    <i className="bi bi-shield-lock me-2"></i>{t.admin}
                   </button>
                 </div>
 
                 <form onSubmit={handleSubmit}>
                   <div className="mb-3">
-                    <label className="form-label fw-semibold">Email Address</label>
+                    <label className="form-label fw-semibold">{t.emailAddress}</label>
                     <div className="input-group">
                       <span className="input-group-text bg-transparent border-end-0">
                         <i className="bi bi-envelope text-muted"></i>
@@ -114,7 +117,7 @@ const Login = ({ theme, toggleTheme, language, setLanguage }) => {
                         type="email"
                         className={`form-control form-control-custom border-start-0 ${errors.email ? 'is-invalid' : ''}`}
                         name="email"
-                        placeholder="Enter your email"
+                        placeholder={t.emailAddress}
                         value={formData.email}
                         onChange={handleChange}
                       />
@@ -123,7 +126,7 @@ const Login = ({ theme, toggleTheme, language, setLanguage }) => {
                   </div>
 
                   <div className="mb-3">
-                    <label className="form-label fw-semibold">Password</label>
+                    <label className="form-label fw-semibold">{t.password}</label>
                     <div className="input-group">
                       <span className="input-group-text bg-transparent border-end-0">
                         <i className="bi bi-lock text-muted"></i>
@@ -132,7 +135,7 @@ const Login = ({ theme, toggleTheme, language, setLanguage }) => {
                         type={showPassword ? 'text' : 'password'}
                         className={`form-control form-control-custom border-start-0 ${errors.password ? 'is-invalid' : ''}`}
                         name="password"
-                        placeholder="Enter your password"
+                        placeholder={t.password}
                         value={formData.password}
                         onChange={handleChange}
                       />
@@ -158,16 +161,16 @@ const Login = ({ theme, toggleTheme, language, setLanguage }) => {
                         onChange={handleChange}
                       />
                       <label className="form-check-label small" htmlFor="rememberMe">
-                        Remember me
+                        {t.rememberMe}
                       </label>
                     </div>
                     <Link to="/forgot-password" className="small text-decoration-none">
-                      Forgot Password?
+                      {t.forgotPassword}
                     </Link>
                   </div>
 
                   <button type="submit" className="btn btn-primary-custom w-100 mb-3">
-                    Sign In
+                    {t.signIn}
                   </button>
 
                   <div className="text-center mb-4">
@@ -184,9 +187,9 @@ const Login = ({ theme, toggleTheme, language, setLanguage }) => {
                   </div>
 
                   <div className="text-center">
-                    <span className="text-muted">Don't have an account? </span>
+                    <span className="text-muted">{t.dontHaveAccount} </span>
                     <Link to="/register" className="fw-bold text-decoration-none">
-                      Sign Up
+                      {t.signUp}
                     </Link>
                   </div>
                 </form>

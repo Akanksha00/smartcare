@@ -6,6 +6,7 @@ import Chatbot from '../components/Chatbot';
 import DoctorCard from '../components/DoctorCard';
 import { doctorsData, specializations } from '../data/doctors';
 import { testimonials, faqs, healthTips, blogPosts } from '../data/healthData';
+import { translations } from '../data/translations';
 import '../styles/global.css';
 import '../styles/animations.css';
 
@@ -14,6 +15,8 @@ const Home = ({ theme, toggleTheme, language, setLanguage }) => {
   const [activeFaq, setActiveFaq] = useState(null);
   const [email, setEmail] = useState('');
   const [stats, setStats] = useState({ patients: 0, doctors: 0, appointments: 0, satisfaction: 0 });
+
+  const t = translations[language] || translations.en;
 
   useEffect(() => {
     const animateStats = () => {
@@ -68,21 +71,20 @@ const Home = ({ theme, toggleTheme, language, setLanguage }) => {
             <div className="col-lg-6">
               <div className="slide-in-left">
                 <h1 className="display-4 fw-bold mb-4">
-                  Your Health, Our Priority.<br />
-                  <span className="gradient-text">Smarter Care Starts Here.</span>
+                  {t.heroTitle}<br />
+                  <span className="gradient-text">{t.heroSubtitle}</span>
                 </h1>
                 <p className="lead text-muted mb-5">
-                  Experience intelligent healthcare management with easy doctor appointments, 
-                  digital medical records, health monitoring and expert assistance.
+                  {t.heroDescription}
                 </p>
                 <div className="d-flex gap-3 flex-wrap">
                   <Link to="/doctors" className="btn btn-primary-custom btn-lg">
                     <i className="bi bi-calendar-check me-2"></i>
-                    Book Appointment
+                    {t.bookAppointment}
                   </Link>
                   <Link to="/services" className="btn btn-secondary-custom btn-lg">
                     <i className="bi bi-grid me-2"></i>
-                    Explore Services
+                    {t.exploreServices}
                   </Link>
                 </div>
                 
@@ -90,25 +92,25 @@ const Home = ({ theme, toggleTheme, language, setLanguage }) => {
                   <div className="col-6 col-md-3">
                     <div className="text-center">
                       <div className="display-6 fw-bold gradient-text count-up">{stats.patients.toLocaleString()}+</div>
-                      <small className="text-muted">Happy Patients</small>
+                      <small className="text-muted">{t.happyPatients}</small>
                     </div>
                   </div>
                   <div className="col-6 col-md-3">
                     <div className="text-center">
                       <div className="display-6 fw-bold gradient-text count-up">{stats.doctors}+</div>
-                      <small className="text-muted">Expert Doctors</small>
+                      <small className="text-muted">{t.expertDoctors}</small>
                     </div>
                   </div>
                   <div className="col-6 col-md-3">
                     <div className="text-center">
                       <div className="display-6 fw-bold gradient-text count-up">{stats.appointments.toLocaleString()}+</div>
-                      <small className="text-muted">Appointments</small>
+                      <small className="text-muted">{t.totalAppointments}</small>
                     </div>
                   </div>
                   <div className="col-6 col-md-3">
                     <div className="text-center">
                       <div className="display-6 fw-bold gradient-text count-up">{stats.satisfaction}%</div>
-                      <small className="text-muted">Satisfaction</small>
+                      <small className="text-muted">{t.satisfaction}</small>
                     </div>
                   </div>
                 </div>
@@ -129,7 +131,7 @@ const Home = ({ theme, toggleTheme, language, setLanguage }) => {
                         <i className="bi bi-check-lg text-white"></i>
                       </div>
                       <div>
-                        <small className="d-block fw-bold">Appointment Confirmed</small>
+                        <small className="d-block fw-bold">{t.appointmentConfirmed}</small>
                         <small className="text-muted">Dr. Sarah Johnson</small>
                       </div>
                     </div>
@@ -140,8 +142,8 @@ const Home = ({ theme, toggleTheme, language, setLanguage }) => {
                         <i className="bi bi-heart-pulse text-white"></i>
                       </div>
                       <div>
-                        <small className="d-block fw-bold">Health Score</small>
-                        <small className="text-muted">Excellent - 92%</small>
+                        <small className="d-block fw-bold">{t.healthScore}</small>
+                        <small className="text-muted">{t.healthScoreExcellent}</small>
                       </div>
                     </div>
                   </div>
@@ -152,49 +154,15 @@ const Home = ({ theme, toggleTheme, language, setLanguage }) => {
         </div>
       </section>
 
-      {/* Services Section */}
-      <section className="section bg-white">
-        <div className="container">
-          <div className="text-center mb-5 reveal">
-            <span className="badge bg-primary bg-opacity-10 text-primary rounded-pill px-4 py-2 mb-3">
-              Our Services
-            </span>
-            <h2 className="section-title">Comprehensive Healthcare Solutions</h2>
-            <p className="section-subtitle">We provide a wide range of healthcare services to meet all your needs</p>
-          </div>
-
-          <div className="row g-4">
-            {[
-              { icon: 'bi-calendar-check', title: 'Online Appointments', desc: 'Book appointments with top doctors online', color: 'blue' },
-              { icon: 'bi-clipboard2-pulse', title: 'Digital Health Records', desc: 'Access your medical records anytime, anywhere', color: 'green' },
-              { icon: 'bi-robot', title: 'AI Health Assistant', desc: '24/7 AI-powered health guidance', color: 'purple' },
-              { icon: 'bi-heart-pulse', title: 'Health Monitoring', desc: 'Track your vitals and health progress', color: 'red' },
-              { icon: 'bi-capsule', title: 'Medicine Reminders', desc: 'Never miss your medication schedule', color: 'orange' },
-              { icon: 'bi-people', title: 'Expert Consultations', desc: 'Connect with specialized healthcare professionals', color: 'cyan' }
-            ].map((service, index) => (
-              <div key={index} className="col-md-6 col-lg-4">
-                <div className="card card-custom h-100 text-center p-4 hover-lift stagger-children">
-                  <div className={`stat-icon mx-auto mb-3`} style={{ background: service.color === 'blue' ? 'linear-gradient(135deg, #1565C0, #00BCD4)' : service.color === 'green' ? 'linear-gradient(135deg, #00C853, #00A896)' : service.color === 'purple' ? 'linear-gradient(135deg, #7C4DFF, #651FFF)' : service.color === 'red' ? 'linear-gradient(135deg, #FF1744, #D50000)' : service.color === 'orange' ? 'linear-gradient(135deg, #FFAB00, #FF6D00)' : 'linear-gradient(135deg, #00BCD4, #00E5FF)' }}>
-                    <i className={`bi ${service.icon}`}></i>
-                  </div>
-                  <h5 className="fw-bold mb-3">{service.title}</h5>
-                  <p className="text-muted">{service.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Featured Doctors Section */}
       <section className="section" style={{ background: 'var(--light-blue)' }}>
         <div className="container">
           <div className="text-center mb-5 reveal">
             <span className="badge bg-primary bg-opacity-10 text-primary rounded-pill px-4 py-2 mb-3">
-              Our Doctors
+              {t.ourDoctors}
             </span>
-            <h2 className="section-title">Meet Our Expert Doctors</h2>
-            <p className="section-subtitle">Highly qualified and experienced healthcare professionals</p>
+            <h2 className="section-title">{t.meetOurDoctors}</h2>
+            <p className="section-subtitle">{t.doctorsDescription}</p>
           </div>
 
           <div className="d-flex flex-wrap justify-content-center gap-2 mb-4">
@@ -202,7 +170,7 @@ const Home = ({ theme, toggleTheme, language, setLanguage }) => {
               className={`btn rounded-pill ${selectedSpecialization === 'All' ? 'btn-primary' : 'btn-outline-primary'}`}
               onClick={() => setSelectedSpecialization('All')}
             >
-              All
+              {t.all}
             </button>
             {specializations.slice(0, 6).map(spec => (
               <button
@@ -225,7 +193,7 @@ const Home = ({ theme, toggleTheme, language, setLanguage }) => {
 
           <div className="text-center mt-5">
             <Link to="/doctors" className="btn btn-primary-custom">
-              View All Doctors <i className="bi bi-arrow-right ms-2"></i>
+              {t.viewAll} <i className="bi bi-arrow-right ms-2"></i>
             </Link>
           </div>
         </div>
@@ -244,18 +212,18 @@ const Home = ({ theme, toggleTheme, language, setLanguage }) => {
             </div>
             <div className="col-lg-6">
               <span className="badge bg-primary bg-opacity-10 text-primary rounded-pill px-4 py-2 mb-3">
-                Why Choose Us
+                {t.whyChooseUs}
               </span>
-              <h2 className="section-title mb-4">Why SmartCare?</h2>
+              <h2 className="section-title mb-4">{t.whySmartCare}</h2>
               <p className="text-muted mb-4">
-                We combine cutting-edge technology with compassionate care to provide you with the best healthcare experience.
+                {t.whySmartCareDesc}
               </p>
 
               {[
-                { icon: 'bi-shield-check', title: 'Trusted Healthcare', desc: 'Verified doctors and secure medical records' },
-                { icon: 'bi-clock', title: '24/7 Availability', desc: 'Access healthcare services anytime, anywhere' },
-                { icon: 'bi-currency-rupee', title: 'Affordable Care', desc: 'Quality healthcare at competitive prices' },
-                { icon: 'bi-robot', title: 'AI-Powered', desc: 'Smart health assistance powered by AI' }
+                { icon: 'bi-shield-check', title: t.trustedHealthcare, desc: t.trustedHealthcareDesc },
+                { icon: 'bi-clock', title: t.availability247, desc: t.availability247Desc },
+                { icon: 'bi-currency-rupee', title: t.affordableCare, desc: t.affordableCareDesc },
+                { icon: 'bi-robot', title: t.aiPowered, desc: t.aiPoweredDesc }
               ].map((feature, index) => (
                 <div key={index} className="d-flex gap-3 mb-4">
                   <div className="bg-primary bg-opacity-10 rounded-3 p-3">
@@ -278,21 +246,20 @@ const Home = ({ theme, toggleTheme, language, setLanguage }) => {
           <div className="row align-items-center">
             <div className="col-lg-6 mb-4 mb-lg-0">
               <span className="badge bg-white bg-opacity-20 text-white rounded-pill px-4 py-2 mb-3">
-                AI-Powered
+                {t.aiPoweredLabel}
               </span>
-              <h2 className="text-white fw-bold mb-4">Meet MediBot - Your AI Health Assistant</h2>
+              <h2 className="text-white fw-bold mb-4">{t.meetMediBot}</h2>
               <p className="text-white-50 mb-4">
-                Get instant answers to your health questions with our intelligent AI chatbot. 
-                Available 24/7 to provide general health information and guidance.
+                {t.mediBotDesc}
               </p>
               <ul className="text-white-50 mb-4">
-                <li className="mb-2"><i className="bi bi-check-circle me-2"></i>Instant health information</li>
-                <li className="mb-2"><i className="bi bi-check-circle me-2"></i>Symptom education</li>
-                <li className="mb-2"><i className="bi bi-check-circle me-2"></i>Doctor recommendations</li>
-                <li className="mb-2"><i className="bi bi-check-circle me-2"></i>Health tips and wellness advice</li>
+                <li className="mb-2"><i className="bi bi-check-circle me-2"></i>{t.instantHealthInfo}</li>
+                <li className="mb-2"><i className="bi bi-check-circle me-2"></i>{t.symptomEducation}</li>
+                <li className="mb-2"><i className="bi bi-check-circle me-2"></i>{t.doctorRecommendations}</li>
+                <li className="mb-2"><i className="bi bi-check-circle me-2"></i>{t.healthTipsAdvice}</li>
               </ul>
               <Link to="/chatbot" className="btn btn-light rounded-pill px-4">
-                Try MediBot <i className="bi bi-arrow-right ms-2"></i>
+                {t.tryMediBot} <i className="bi bi-arrow-right ms-2"></i>
               </Link>
             </div>
             <div className="col-lg-6 text-center">
@@ -305,7 +272,7 @@ const Home = ({ theme, toggleTheme, language, setLanguage }) => {
                     <div className="flex-1">
                       <small className="text-muted">MediBot</small>
                       <div className="bg-light rounded-3 p-2 small">
-                        Hello! How can I help you with your health today?
+                        {t.mediBotHello}
                       </div>
                     </div>
                   </div>
@@ -313,7 +280,7 @@ const Home = ({ theme, toggleTheme, language, setLanguage }) => {
                     <div className="flex-1 text-end">
                       <small className="text-muted">You</small>
                       <div className="bg-primary text-white rounded-3 p-2 small d-inline-block">
-                        What are common symptoms of diabetes?
+                        {t.mediBotUser}
                       </div>
                     </div>
                   </div>
@@ -329,10 +296,10 @@ const Home = ({ theme, toggleTheme, language, setLanguage }) => {
         <div className="container">
           <div className="text-center mb-5 reveal">
             <span className="badge bg-primary bg-opacity-10 text-primary rounded-pill px-4 py-2 mb-3">
-              Testimonials
+              {t.testimonials}
             </span>
-            <h2 className="section-title">What Our Patients Say</h2>
-            <p className="section-subtitle">Real stories from our satisfied patients</p>
+            <h2 className="section-title">{t.whatPatientsSay}</h2>
+            <p className="section-subtitle">{t.testimonialsDesc}</p>
           </div>
 
           <div className="row g-4">
@@ -369,27 +336,33 @@ const Home = ({ theme, toggleTheme, language, setLanguage }) => {
         <div className="container">
           <div className="text-center mb-5 reveal">
             <span className="badge bg-primary bg-opacity-10 text-primary rounded-pill px-4 py-2 mb-3">
-              Health Tips
+              {t.healthTips}
             </span>
-            <h2 className="section-title">Daily Health Tips</h2>
-            <p className="section-subtitle">Simple tips for a healthier lifestyle</p>
+            <h2 className="section-title">{t.dailyHealthTips}</h2>
+            <p className="section-subtitle">{t.healthTipsDesc}</p>
           </div>
 
           <div className="row g-4">
-            {healthTips.map(tip => (
-              <div key={tip.id} className="col-md-6 col-lg-4">
-                <div className="card card-custom h-100 p-4 hover-lift">
-                  <div className="d-flex align-items-center gap-3 mb-3">
-                    <div className="bg-primary bg-opacity-10 rounded-3 p-3">
-                      <i className={`bi ${tip.icon} text-primary fs-4`}></i>
+            {healthTips && healthTips.length > 0 ? (
+              healthTips.map(tip => (
+                <div key={tip.id} className="col-md-6 col-lg-4">
+                  <div className="card card-custom h-100 p-4 hover-lift">
+                    <div className="d-flex align-items-center gap-3 mb-3">
+                      <div className="bg-primary bg-opacity-10 rounded-3 p-3">
+                        <i className={`bi ${tip.icon} text-primary fs-4`}></i>
+                      </div>
+                      <span className="badge bg-light text-dark rounded-pill">{tip.category}</span>
                     </div>
-                    <span className="badge bg-light text-dark rounded-pill">{tip.category}</span>
+                    <h5 className="fw-bold mb-2">{tip.title}</h5>
+                    <p className="text-muted mb-0">{tip.description}</p>
                   </div>
-                  <h5 className="fw-bold mb-2">{tip.title}</h5>
-                  <p className="text-muted mb-0">{tip.description}</p>
                 </div>
+              ))
+            ) : (
+              <div className="col-12 text-center">
+                <p className="text-muted">Health tips loading...</p>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -399,32 +372,35 @@ const Home = ({ theme, toggleTheme, language, setLanguage }) => {
         <div className="container">
           <div className="text-center mb-5 reveal">
             <span className="badge bg-primary bg-opacity-10 text-primary rounded-pill px-4 py-2 mb-3">
-              Health Blog
+              {t.healthBlog}
             </span>
-            <h2 className="section-title">Latest Health Articles</h2>
-            <p className="section-subtitle">Stay informed with our health articles</p>
+            <h2 className="section-title">{t.latestArticles}</h2>
+            <p className="section-subtitle">{t.blogDesc}</p>
           </div>
 
           <div className="row g-4">
             {blogPosts.map(post => (
               <div key={post.id} className="col-md-6 col-lg-3">
-                <div className="card card-custom h-100 overflow-hidden">
-                  <img
-                    src={post.image}
-                    alt={post.title}
-                    className="card-img-top"
-                    style={{ height: '180px', objectFit: 'cover' }}
-                  />
-                  <div className="card-body p-4">
-                    <span className="badge bg-primary bg-opacity-10 text-primary rounded-pill mb-2">{post.category}</span>
-                    <h6 className="fw-bold mb-2">{post.title}</h6>
-                    <p className="text-muted small mb-3">{post.excerpt}</p>
-                    <div className="d-flex justify-content-between align-items-center">
-                      <small className="text-muted">{post.readTime}</small>
-                      <small className="text-muted">{post.date}</small>
+                <Link to="/blog" className="text-decoration-none">
+                  <div className="card card-custom h-100 overflow-hidden hover-lift">
+                    <img
+                      src={post.image}
+                      alt={post.title}
+                      className="card-img-top"
+                      style={{ height: '180px', objectFit: 'cover' }}
+                      onError={(e) => { e.target.src = 'https://via.placeholder.com/400x300?text=Blog+Image'; }}
+                    />
+                    <div className="card-body p-4">
+                      <span className="badge bg-primary bg-opacity-10 text-primary rounded-pill mb-2">{post.category}</span>
+                      <h6 className="fw-bold mb-2 text-dark">{post.title}</h6>
+                      <p className="text-muted small mb-3">{post.excerpt}</p>
+                      <div className="d-flex justify-content-between align-items-center">
+                        <small className="text-muted">{post.readTime}</small>
+                        <small className="text-muted">{post.date}</small>
+                      </div>
                     </div>
                   </div>
-                </div>
+                </Link>
               </div>
             ))}
           </div>

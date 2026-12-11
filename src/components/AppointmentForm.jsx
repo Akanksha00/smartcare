@@ -161,7 +161,7 @@ const AppointmentForm = ({ doctorId, onSubmit }) => {
             <i className="bi bi-calendar-check me-2"></i>
             Confirm Appointment
           </button>
-          <button type="button" className="btn btn-outline-secondary rounded-pill px-4">
+          <button type="button" className="btn btn-outline-secondary rounded-pill px-4" onClick={() => window.history.back()}>
             Cancel
           </button>
         </div>

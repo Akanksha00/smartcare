@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { translations } from '../data/translations';
 import '../styles/global.css';
 import '../styles/animations.css';
 
@@ -26,6 +27,8 @@ const Register = ({ theme, toggleTheme, language, setLanguage }) => {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [errors, setErrors] = useState({});
 
+  const t = translations[language] || translations.en;
+
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
     setFormData({
@@ -37,36 +40,36 @@ const Register = ({ theme, toggleTheme, language, setLanguage }) => {
 
   const validateStep1 = () => {
     const newErrors = {};
-    
-    if (!formData.firstName) newErrors.firstName = 'First name is required';
-    if (!formData.lastName) newErrors.lastName = 'Last name is required';
+
+    if (!formData.firstName) newErrors.firstName = `${t.firstName} is required`;
+    if (!formData.lastName) newErrors.lastName = `${t.lastName} is required`;
     if (!formData.email) {
-      newErrors.email = 'Email is required';
+      newErrors.email = `${t.emailAddress} is required`;
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
       newErrors.email = 'Invalid email format';
     }
-    if (!formData.phone) newErrors.phone = 'Phone number is required';
+    if (!formData.phone) newErrors.phone = `${t.phoneNumber} is required`;
     if (!formData.password) {
-      newErrors.password = 'Password is required';
+      newErrors.password = `${t.password} is required`;
     } else if (formData.password.length < 6) {
       newErrors.password = 'Password must be at least 6 characters';
     }
     if (formData.password !== formData.confirmPassword) {
       newErrors.confirmPassword = 'Passwords do not match';
     }
-    
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
   const validateStep2 = () => {
     const newErrors = {};
-    
-    if (!formData.dateOfBirth) newErrors.dateOfBirth = 'Date of birth is required';
-    if (!formData.gender) newErrors.gender = 'Gender is required';
-    if (!formData.bloodGroup) newErrors.bloodGroup = 'Blood group is required';
+
+    if (!formData.dateOfBirth) newErrors.dateOfBirth = `${t.dateOfBirth} is required`;
+    if (!formData.gender) newErrors.gender = `${t.gender} is required`;
+    if (!formData.bloodGroup) newErrors.bloodGroup = `${t.bloodGroup} is required`;
     if (!formData.agreeTerms) newErrors.agreeTerms = 'You must agree to the terms';
-    
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -84,7 +87,8 @@ const Register = ({ theme, toggleTheme, language, setLanguage }) => {
       localStorage.setItem('userType', userType);
       localStorage.setItem('isLoggedIn', 'true');
       localStorage.setItem('userData', JSON.stringify(formData));
-      
+      localStorage.setItem('userName', `${formData.firstName} ${formData.lastName}`);
+
       // Navigate based on user type
       if (userType === 'patient') {
         navigate('/patient-dashboard');
@@ -112,8 +116,8 @@ const Register = ({ theme, toggleTheme, language, setLanguage }) => {
                     </div>
                     <span className="fw-bold fs-3 gradient-text">SmartCare</span>
                   </div>
-                  <h4 className="fw-bold mb-2">Create Account</h4>
-                  <p className="text-muted">Join SmartCare for better healthcare</p>
+                  <h4 className="fw-bold mb-2">{t.createAccount}</h4>
+                  <p className="text-muted">{t.joinSmartCare}</p>
                 </div>
 
                 <div className="d-flex gap-2 mb-4">
@@ -121,19 +125,19 @@ const Register = ({ theme, toggleTheme, language, setLanguage }) => {
                     className={`btn flex-1 rounded-pill ${userType === 'patient' ? 'btn-primary' : 'btn-outline-primary'}`}
                     onClick={() => setUserType('patient')}
                   >
-                    <i className="bi bi-person me-2"></i>Patient
+                    <i className="bi bi-person me-2"></i>{t.patient}
                   </button>
                   <button
                     className={`btn flex-1 rounded-pill ${userType === 'doctor' ? 'btn-primary' : 'btn-outline-primary'}`}
                     onClick={() => setUserType('doctor')}
                   >
-                    <i className="bi bi-heart-pulse me-2"></i>Doctor
+                    <i className="bi bi-heart-pulse me-2"></i>{t.doctor}
                   </button>
                   <button
                     className={`btn flex-1 rounded-pill ${userType === 'admin' ? 'btn-primary' : 'btn-outline-primary'}`}
                     onClick={() => setUserType('admin')}
                   >
-                    <i className="bi bi-shield-lock me-2"></i>Admin
+                    <i className="bi bi-shield-lock me-2"></i>{t.admin}
                   </button>
                 </div>
 
@@ -155,24 +159,24 @@ const Register = ({ theme, toggleTheme, language, setLanguage }) => {
                     <>
                       <div className="row">
                         <div className="col-md-6 mb-3">
-                          <label className="form-label fw-semibold">First Name</label>
+                          <label className="form-label fw-semibold">{t.firstName}</label>
                           <input
                             type="text"
                             className={`form-control form-control-custom ${errors.firstName ? 'is-invalid' : ''}`}
                             name="firstName"
-                            placeholder="John"
+                            placeholder={t.firstNamePlaceholder}
                             value={formData.firstName}
                             onChange={handleChange}
                           />
                           {errors.firstName && <div className="invalid-feedback">{errors.firstName}</div>}
                         </div>
                         <div className="col-md-6 mb-3">
-                          <label className="form-label fw-semibold">Last Name</label>
+                          <label className="form-label fw-semibold">{t.lastName}</label>
                           <input
                             type="text"
                             className={`form-control form-control-custom ${errors.lastName ? 'is-invalid' : ''}`}
                             name="lastName"
-                            placeholder="Doe"
+                            placeholder={t.lastNamePlaceholder}
                             value={formData.lastName}
                             onChange={handleChange}
                           />
@@ -181,12 +185,12 @@ const Register = ({ theme, toggleTheme, language, setLanguage }) => {
                       </div>
 
                       <div className="mb-3">
-                        <label className="form-label fw-semibold">Email Address</label>
+                        <label className="form-label fw-semibold">{t.emailAddress}</label>
                         <input
                           type="email"
                           className={`form-control form-control-custom ${errors.email ? 'is-invalid' : ''}`}
                           name="email"
-                          placeholder="john.doe@example.com"
+                          placeholder={t.emailPlaceholder}
                           value={formData.email}
                           onChange={handleChange}
                         />
@@ -194,12 +198,12 @@ const Register = ({ theme, toggleTheme, language, setLanguage }) => {
                       </div>
 
                       <div className="mb-3">
-                        <label className="form-label fw-semibold">Phone Number</label>
+                        <label className="form-label fw-semibold">{t.phoneNumber}</label>
                         <input
                           type="tel"
                           className={`form-control form-control-custom ${errors.phone ? 'is-invalid' : ''}`}
                           name="phone"
-                          placeholder="+91 98765 43210"
+                          placeholder={t.phonePlaceholder}
                           value={formData.phone}
                           onChange={handleChange}
                         />
@@ -207,13 +211,13 @@ const Register = ({ theme, toggleTheme, language, setLanguage }) => {
                       </div>
 
                       <div className="mb-3">
-                        <label className="form-label fw-semibold">Password</label>
+                        <label className="form-label fw-semibold">{t.password}</label>
                         <div className="input-group">
                           <input
                             type={showPassword ? 'text' : 'password'}
                             className={`form-control form-control-custom ${errors.password ? 'is-invalid' : ''}`}
                             name="password"
-                            placeholder="Create password"
+                            placeholder={t.passwordPlaceholder}
                             value={formData.password}
                             onChange={handleChange}
                           />
@@ -229,13 +233,13 @@ const Register = ({ theme, toggleTheme, language, setLanguage }) => {
                       </div>
 
                       <div className="mb-3">
-                        <label className="form-label fw-semibold">Confirm Password</label>
+                        <label className="form-label fw-semibold">{t.confirmPassword}</label>
                         <div className="input-group">
                           <input
                             type={showConfirmPassword ? 'text' : 'password'}
                             className={`form-control form-control-custom ${errors.confirmPassword ? 'is-invalid' : ''}`}
                             name="confirmPassword"
-                            placeholder="Confirm password"
+                            placeholder={t.confirmPasswordPlaceholder}
                             value={formData.confirmPassword}
                             onChange={handleChange}
                           />
@@ -251,13 +255,13 @@ const Register = ({ theme, toggleTheme, language, setLanguage }) => {
                       </div>
 
                       <button type="submit" className="btn btn-primary-custom w-100">
-                        Next <i className="bi bi-arrow-right ms-2"></i>
+                        {t.next} <i className="bi bi-arrow-right ms-2"></i>
                       </button>
                     </>
                   ) : (
                     <>
                       <div className="mb-3">
-                        <label className="form-label fw-semibold">Date of Birth</label>
+                        <label className="form-label fw-semibold">{t.dateOfBirth}</label>
                         <input
                           type="date"
                           className={`form-control form-control-custom ${errors.dateOfBirth ? 'is-invalid' : ''}`}
@@ -269,30 +273,30 @@ const Register = ({ theme, toggleTheme, language, setLanguage }) => {
                       </div>
 
                       <div className="mb-3">
-                        <label className="form-label fw-semibold">Gender</label>
+                        <label className="form-label fw-semibold">{t.gender}</label>
                         <select
                           className={`form-control form-control-custom ${errors.gender ? 'is-invalid' : ''}`}
                           name="gender"
                           value={formData.gender}
                           onChange={handleChange}
                         >
-                          <option value="">Select gender</option>
-                          <option value="male">Male</option>
-                          <option value="female">Female</option>
-                          <option value="other">Other</option>
+                          <option value="">{t.selectGender}</option>
+                          <option value="male">{t.male}</option>
+                          <option value="female">{t.female}</option>
+                          <option value="other">{t.other}</option>
                         </select>
                         {errors.gender && <div className="invalid-feedback">{errors.gender}</div>}
                       </div>
 
                       <div className="mb-3">
-                        <label className="form-label fw-semibold">Blood Group</label>
+                        <label className="form-label fw-semibold">{t.bloodGroup}</label>
                         <select
                           className={`form-control form-control-custom ${errors.bloodGroup ? 'is-invalid' : ''}`}
                           name="bloodGroup"
                           value={formData.bloodGroup}
                           onChange={handleChange}
                         >
-                          <option value="">Select blood group</option>
+                          <option value="">{t.selectBloodGroup}</option>
                           <option value="A+">A+</option>
                           <option value="A-">A-</option>
                           <option value="B+">B+</option>
@@ -306,12 +310,12 @@ const Register = ({ theme, toggleTheme, language, setLanguage }) => {
                       </div>
 
                       <div className="mb-3">
-                        <label className="form-label fw-semibold">Address</label>
+                        <label className="form-label fw-semibold">{t.address}</label>
                         <textarea
                           className="form-control form-control-custom"
                           name="address"
                           rows="2"
-                          placeholder="Enter your address"
+                          placeholder={t.addressPlaceholder}
                           value={formData.address}
                           onChange={handleChange}
                         ></textarea>
@@ -328,7 +332,7 @@ const Register = ({ theme, toggleTheme, language, setLanguage }) => {
                             onChange={handleChange}
                           />
                           <label className="form-check-label small" htmlFor="agreeTerms">
-                            I agree to the <Link to="/terms" className="text-decoration-none">Terms of Service</Link> and <Link to="/privacy" className="text-decoration-none">Privacy Policy</Link>
+                            {t.agreeTermsFull}
                           </label>
                         </div>
                         {errors.agreeTerms && <div className="invalid-feedback d-block">{errors.agreeTerms}</div>}
@@ -340,10 +344,10 @@ const Register = ({ theme, toggleTheme, language, setLanguage }) => {
                           className="btn btn-outline-secondary flex-1 rounded-pill"
                           onClick={() => setStep(1)}
                         >
-                          <i className="bi bi-arrow-left me-2"></i>Back
+                          <i className="bi bi-arrow-left me-2"></i>{t.back}
                         </button>
                         <button type="submit" className="btn btn-primary-custom flex-1">
-                          Create Account
+                          {t.createAccount}
                         </button>
                       </div>
                     </>
@@ -351,16 +355,16 @@ const Register = ({ theme, toggleTheme, language, setLanguage }) => {
                 </form>
 
                 <div className="text-center mt-4">
-                  <span className="text-muted">Already have an account? </span>
+                  <span className="text-muted">{t.alreadyHaveAccount} </span>
                   <Link to="/login" className="fw-bold text-decoration-none">
-                    Sign In
+                    {t.signUp}
                   </Link>
                 </div>
 
                 <div className="mt-4 p-3 bg-info bg-opacity-10 rounded-3">
                   <small className="text-muted">
                     <i className="bi bi-info-circle me-1"></i>
-                    Demo: Fill in the form to create an account
+                    {t.demoRegister}
                   </small>
                 </div>
               </div>
